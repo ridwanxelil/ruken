@@ -102,7 +102,7 @@ footer{margin-top:28px;text-align:center;color:var(--mute);font-size:.85rem}
 }
 </style>
 <style>.sayfalar{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}.sayfalar a{padding:8px 16px;border-radius:999px;border:2px solid #2f6fe0;color:#2f6fe0;background:#fff;text-decoration:none;font-weight:700}.sayfalar a[aria-current]{background:#2f6fe0;color:#fff}@media print{.sayfalar{display:none}}</style></head>
-<body><nav class="sayfalar"><a href="5-sinif-1-donem-2-yazili-rehberi.html" aria-current=page>📋 Rehber</a><a href="5-sinif-fen-calisma-sayfasi.html">🔬 Fen</a><a href="5-sinif-matematik-calisma-sayfasi.html">🔢 Matematik</a></nav>
+<body><nav class="sayfalar"><a href="5-sinif-1-donem-2-yazili-rehberi.html" aria-current=page>📋 Rehber</a><a href="5-sinif-fen-calisma-sayfasi.html">🔬 Fen</a><a href="5-sinif-matematik-calisma-sayfasi.html">🔢 Matematik</a><a href="5-sinif-din-calisma-sayfasi.html">🕌 Din</a><a href="5-sinif-tur-calisma-sayfasi.html">📚 Türkçe</a><a href="5-sinif-ing-calisma-sayfasi.html">🇬🇧 İngilizce</a><a href="5-sinif-sos-calisma-sayfasi.html">🌍 Sosyal Bilgiler</a></nav>
 <div class="wrap">
  <div class="p1">
  <header>
@@ -124,7 +124,7 @@ footer{margin-top:28px;text-align:center;color:var(--mute);font-size:.85rem}
    <div class="big" id="pct">0%</div>
    <span class="bar"><u id="pbar"></u></span>
    <p id="ptxt"></p>
-   <p>Matematik 6–8, Fen Bilimleri 8 soru; diğer derslerin konuları eklenecek</p>
+   <p>Din 7, Fen 8, Sosyal 8, Türkçe 6, Matematik 6–8 soru</p>
   </div>
  </section>
 
@@ -180,10 +180,10 @@ const S=[
   {u:'3. Ünite',i:[
    {id:'fb31',k:'FB.5.3.1.',x:'Bitki ve hayvan hücrelerini temel kısımları ve özellikleri açısından karşılaştırabilme',q:2},
    {id:'fb32',k:'FB.5.3.2.',x:'Hücre-doku-organ-sistem-organizma kavramlarını yapılandırabilme',q:1}]}]}),
- ders('din','Din Kültürü ve Ahlak Bilgisi','2027-01-06','#1a9aa6'),
- ders('tur','Türkçe','2027-01-08','#d6455d'),
- ders('ing','İngilizce','2027-01-11','#7a5cd6'),
- ders('sos','Sosyal Bilgiler','2027-01-12','#d98a14')
+ ders('din','Din Kültürü ve Ahlak Bilgisi','2027-01-06','#1a9aa6',[],{sen:'Senaryo 3',q:7,info:'',g:[{u:'',i:[{id:'din512',k:'DKAB.5.1.2.',x:"Evrendeki düzenden hareketle Allah’ın varlığı ve birliği",q:1},{id:'din513',k:'DKAB.5.1.3.',x:"Allah’ın güzel isimlerini bağlamına uygun kullanabilme",q:1},{id:'din522',k:'DKAB.5.2.2.',x:"Namazın kılınışını gözlemleyebilme",q:3},{id:'din523',k:'DKAB.5.2.3.',x:"Namazın insana kazandırdıkları",q:1},{id:'din524',k:'DKAB.5.2.4.',x:"Tahiyyat duasını ve anlamını yorumlayabilme",q:1}]}]}),
+ ders('tur','Türkçe','2027-01-08','#d6455d',[],{sen:'Senaryo 1',q:6,info:'',g:[{u:'',i:[{id:'turO6',k:'T.O.5.6.',x:"Metnin yüzey anlamını belirleyebilme",q:1},{id:'turO13',k:'T.O.5.13.',x:"Öyküleyici metinlerde hikâye unsurlarını belirleme",q:1},{id:'turO15',k:'T.O.5.15.',x:"Metnin anahtar kelimelerini belirleme",q:1},{id:'turO19',k:'T.O.5.19.',x:"Metindeki söz sanatlarını belirleme",q:1},{id:'turO20',k:'T.O.5.20.',x:"Metinden hareketle söz varlığını geliştirme",q:1},{id:'turY5',k:'T.Y.5.5.',x:"Yaratıcı yazı yazabilme",q:1}]}]}),,
+ ders('ing','İngilizce','2027-01-11','#7a5cd6',[],{sen:'Senaryolu',info:'',g:[{u:'',i:[{id:'ing1',x:"School Life",q:0},{id:'ing2',x:"Classroom Life",q:0},{id:'ing3',x:"Personal Life",q:0}]}]}),,
+ ders('sos','Sosyal Bilgiler','2027-01-12','#d98a14',[],{sen:'Senaryo 3',q:8,info:'',g:[{u:'',i:[{id:'sos12',k:'SB.5.1.2',x:"Kültürel özelliklere saygı",q:1},{id:'sos13',k:'SB.5.1.3',x:"Yardımlaşma ve dayanışma",q:1},{id:'sos22',k:'SB.5.2.2',x:"Doğal ve beşerî çevredeki değişim",q:1},{id:'sos23',k:'SB.5.2.3',x:"Afetlerin etkileri",q:2},{id:'sos24',k:'SB.5.2.4',x:"Ülkemize komşu devletler",q:2},{id:'sos31',k:'SB.5.3.1',x:"Ortak miras ögeleri",q:1}]}]}),
 ];
 const KEY='yazili5-d1-2-rehber-v1';
 let st={done:{},notes:{},filter:'all',hide:false};
@@ -314,7 +314,7 @@ $('#install').onclick=async()=>{
 build();refresh();setInterval(refresh,30000);
 </script>
 <script>
-{const L={"fb3": "5-sinif-fen-calisma-sayfasi.html#fb3", "fb2": "5-sinif-fen-calisma-sayfasi.html#fb2", "fb4": "5-sinif-fen-calisma-sayfasi.html#fb4", "fb21": "5-sinif-fen-calisma-sayfasi.html#fb21", "fb22": "5-sinif-fen-calisma-sayfasi.html#fb22", "fb23": "5-sinif-fen-calisma-sayfasi.html#fb23", "fb24": "5-sinif-fen-calisma-sayfasi.html#fb24", "fb31": "5-sinif-fen-calisma-sayfasi.html#fb31", "fb32": "5-sinif-fen-calisma-sayfasi.html#fb32", "mat511": "5-sinif-matematik-calisma-sayfasi.html#mat511", "mat512": "5-sinif-matematik-calisma-sayfasi.html#mat512", "mat535": "5-sinif-matematik-calisma-sayfasi.html#mat535", "mat536": "5-sinif-matematik-calisma-sayfasi.html#mat536", "mat537": "5-sinif-matematik-calisma-sayfasi.html#mat537", "mat541": "5-sinif-matematik-calisma-sayfasi.html#mat541", "mat542": "5-sinif-matematik-calisma-sayfasi.html#mat542"};
+{const L={"turO6": "5-sinif-tur-calisma-sayfasi.html#turO6", "turO13": "5-sinif-tur-calisma-sayfasi.html#turO13", "turO15": "5-sinif-tur-calisma-sayfasi.html#turO15", "turO19": "5-sinif-tur-calisma-sayfasi.html#turO19", "turO20": "5-sinif-tur-calisma-sayfasi.html#turO20", "turY5": "5-sinif-tur-calisma-sayfasi.html#turY5", "sos12": "5-sinif-sos-calisma-sayfasi.html#sos12", "sos13": "5-sinif-sos-calisma-sayfasi.html#sos13", "sos22": "5-sinif-sos-calisma-sayfasi.html#sos22", "sos23": "5-sinif-sos-calisma-sayfasi.html#sos23", "sos24": "5-sinif-sos-calisma-sayfasi.html#sos24", "sos31": "5-sinif-sos-calisma-sayfasi.html#sos31", "tur1": "5-sinif-tur-calisma-sayfasi.html#tur1", "tur2": "5-sinif-tur-calisma-sayfasi.html#tur2", "tur3": "5-sinif-tur-calisma-sayfasi.html#tur3", "ing1": "5-sinif-ing-calisma-sayfasi.html#ing1", "ing2": "5-sinif-ing-calisma-sayfasi.html#ing2", "ing3": "5-sinif-ing-calisma-sayfasi.html#ing3", "sos1": "5-sinif-sos-calisma-sayfasi.html#sos1", "sos2": "5-sinif-sos-calisma-sayfasi.html#sos2", "sos3": "5-sinif-sos-calisma-sayfasi.html#sos3", "din511": "5-sinif-din-calisma-sayfasi.html#din511", "din512": "5-sinif-din-calisma-sayfasi.html#din512", "din513": "5-sinif-din-calisma-sayfasi.html#din513", "din514": "5-sinif-din-calisma-sayfasi.html#din514", "din521": "5-sinif-din-calisma-sayfasi.html#din521", "din522": "5-sinif-din-calisma-sayfasi.html#din522", "din523": "5-sinif-din-calisma-sayfasi.html#din523", "din524": "5-sinif-din-calisma-sayfasi.html#din524", "din531": "5-sinif-din-calisma-sayfasi.html#din531", "fb3": "5-sinif-fen-calisma-sayfasi.html#fb3", "fb2": "5-sinif-fen-calisma-sayfasi.html#fb2", "fb4": "5-sinif-fen-calisma-sayfasi.html#fb4", "fb21": "5-sinif-fen-calisma-sayfasi.html#fb21", "fb22": "5-sinif-fen-calisma-sayfasi.html#fb22", "fb23": "5-sinif-fen-calisma-sayfasi.html#fb23", "fb24": "5-sinif-fen-calisma-sayfasi.html#fb24", "fb31": "5-sinif-fen-calisma-sayfasi.html#fb31", "fb32": "5-sinif-fen-calisma-sayfasi.html#fb32", "mat511": "5-sinif-matematik-calisma-sayfasi.html#mat511", "mat512": "5-sinif-matematik-calisma-sayfasi.html#mat512", "mat535": "5-sinif-matematik-calisma-sayfasi.html#mat535", "mat536": "5-sinif-matematik-calisma-sayfasi.html#mat536", "mat537": "5-sinif-matematik-calisma-sayfasi.html#mat537", "mat541": "5-sinif-matematik-calisma-sayfasi.html#mat541", "mat542": "5-sinif-matematik-calisma-sayfasi.html#mat542"};
 $$('.row').forEach(r=>{const u=L[r.dataset.id];if(!u)return;const tx=r.querySelector('.tx'),a=document.createElement('a');
  a.href=u;a.style.color='inherit';while(tx.firstChild)a.appendChild(tx.firstChild);
  a.insertAdjacentHTML('beforeend',' <b class="noprint">Çalış →</b>');tx.appendChild(a)});

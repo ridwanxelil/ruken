@@ -106,7 +106,9 @@ footer{margin-top:28px;text-align:center;color:var(--mute);font-size:.85rem}
 .soru textarea{width:100%;min-height:64px;border:1.5px dashed var(--line);border-radius:10px;padding:8px;font:inherit}
 summary{cursor:pointer;color:var(--c);font-weight:600}.soru label{display:block;font-size:.85rem;color:var(--mute)}
 @media print{body .wrap .panel{break-before:auto!important;break-after:auto!important;break-inside:auto!important;margin-bottom:10px}summary,details:not([open]){display:none}}
-</style><style>.sayfalar{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}.sayfalar a{padding:8px 16px;border-radius:999px;border:2px solid #2f6fe0;color:#2f6fe0;background:#fff;text-decoration:none;font-weight:700}.sayfalar a[aria-current]{background:#2f6fe0;color:#fff}@media print{.sayfalar{display:none}}</style></head><body><nav class="sayfalar"><a href="5-sinif-1-donem-2-yazili-rehberi.html">📋 Rehber</a><a href="5-sinif-fen-calisma-sayfasi.html" aria-current=page>🔬 Fen</a><a href="5-sinif-matematik-calisma-sayfasi.html">🔢 Matematik</a></nav><div class="wrap">
+</style><style>.sayfalar{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}.sayfalar a{padding:8px 16px;border-radius:999px;border:2px solid #2f6fe0;color:#2f6fe0;background:#fff;text-decoration:none;font-weight:700}.sayfalar a[aria-current]{background:#2f6fe0;color:#fff}@media print{.sayfalar{display:none}}</style><style>.sekme{display:flex;gap:8px;margin-bottom:14px}.sekme button{flex:1;padding:12px;border-radius:12px;border:2px solid #2f6fe0;background:#fff;color:#2f6fe0;font:700 1rem inherit;font-family:inherit;cursor:pointer}.sekme button[aria-pressed=true]{background:#2f6fe0;color:#fff}
+.ic{padding:6px 20px 16px}.ic .ornek{border-left:5px solid var(--c);padding:8px 12px;margin:10px 0}.mc{padding:10px 20px;border-bottom:1px solid var(--line)}.mc label{display:block;padding:5px 0}.mc .d{color:#0b7a4b;font-weight:700}.mc .y{color:#c22543;font-weight:700}
+@media print{.sekme,#t-test{display:none}}</style></head><body><nav class="sayfalar"><a href="5-sinif-1-donem-2-yazili-rehberi.html">📋 Rehber</a><a href="5-sinif-fen-calisma-sayfasi.html" aria-current=page>🔬 Fen</a><a href="5-sinif-matematik-calisma-sayfasi.html">🔢 Matematik</a><a href="5-sinif-din-calisma-sayfasi.html">🕌 Din</a><a href="5-sinif-tur-calisma-sayfasi.html">📚 Türkçe</a><a href="5-sinif-ing-calisma-sayfasi.html">🇬🇧 İngilizce</a><a href="5-sinif-sos-calisma-sayfasi.html">🌍 Sosyal Bilgiler</a></nav><div class="wrap">
 <header><div><h1>Fen Bilimleri Çalışma Sayfası</h1><p>5. sınıf, 1. dönem 2. yazılı hazırlığı. Önce cevabını yaz, sonra kontrol et.</p></div>
 <div class="acts"><button class="btn" id="p1">Yazdır (öğrenci)</button><button class="btn" id="p2">Cevap anahtarıyla yazdır</button><button class="btn" id="rs">Sıfırla</button></div></header>
 <div class="stat" style="margin-bottom:16px"><div class="big" id="pct"></div><span class="bar"><u id="pbar"></u></span><p id="ptxt" role="status"></p></div>
@@ -141,4 +143,27 @@ document.addEventListener('input',aktar);
 document.addEventListener('click',e=>{if(e.target.id==='rs')aktar()});
 const git=()=>{const s=sec[MAP[location.hash.slice(1)]];if(s)s.scrollIntoView()};
 addEventListener('hashchange',git);aktar();git();}
+</script><script>
+{const L=[["Ay’ın evreleri", "<p>Ay ışık üretmez, Güneş ışığını yansıtır. Ana evreler yaklaşık birer hafta arayla: yeni ay, ilk dördün, dolunay, son dördün. Ara evreler hilal ve şişkin aydır.</p>"], ["Ay’ın özellikleri", "<p>Ay küreye benzer, yüzeyinde kraterler vardır, atmosferi yok denecek kadar incedir. Dönme ve dolanma süresi eşit olduğu için hep aynı yüzünü görürüz.</p>"], ["Güneş, Dünya ve Ay", "<p>Büyüklük sırası: Güneş, Dünya, Ay. Ay Dünya’nın, Dünya da Güneş’in çevresinde dolanır. Üçü de kendi ekseninde döner.</p>"], ["Kuvvet ve ölçülmesi", "<p>Kuvvet dinamometreyle ölçülür, birimi newtondur (N). Kuvvet büyüdükçe dinamometredeki yay daha çok uzar.</p>"], ["Kütle ve ağırlık", "<p>Kütle madde miktarıdır, değişmez, eşit kollu teraziyle ölçülür (kg). Ağırlık yer çekimi kuvvetidir, yere göre değişir (N). Ay’da ağırlık yaklaşık altıda birdir.</p>"], ["Sürtünme kuvveti", "<p>Sürtünme harekete zıt yöndedir. Pürüzlü yüzeyde artar. Yağlama sürtünmeyi azaltır. Hava ve su da direnç uygular.</p>"], ["Bitki ve hayvan hücresi", "<p>Ortak kısımlar: hücre zarı, sitoplazma, çekirdek. Bitki hücresinde ayrıca hücre duvarı ve kloroplast bulunur; kofulu büyüktür.</p>"], ["Hücreden organizmaya", "<p>Düzen: hücre, doku, organ, sistem, organizma. Benzer hücreler dokuyu, dokular organı oluşturur.</p>"]];
+const T=`0|Dolunaydan sonraki ana evre?|Yeni ay|Son dördün|İlk dördün|1
+1|Kraterler çoğunlukla nasıl oluşur?|Gök taşı çarpmasıyla|Yağmurla|Rüzgârla|0
+2|En küçüğü hangisidir?|Güneş|Dünya|Ay|2
+3|Kuvvetin birimi?|Kilogram|Newton|Metre|1
+4|Ay’a gidince hangisi değişmez?|Kütle|Ağırlık|Yer çekimi|0
+5|Sürtünme en fazla nerede?|Cam|Buz|Halı|2
+6|Hayvan hücresinde hangisi yoktur?|Çekirdek|Kloroplast|Hücre zarı|1
+7|Dokuların oluşturduğu yapı?|Organ|Hücre|Organizma|0`.split('\n').map(x=>x.split('|'));
+const kart=(i,ic,id)=>`<section class="panel" id="${id}${i}" style="--c:${C[i]}"><div class="ph"><div><h3>${L[i][0]}</h3></div></div>${ic}</section>`;
+const m=$('#m');
+m.insertAdjacentHTML('beforebegin',`<div class="sekme noprint"><button data-s="ders">📖 Ders Anlatımı</button><button data-s="test">📝 Testler ve Sorular</button></div><div id="t-ders">${L.map((l,i)=>kart(i,`<div class="ic">${l[1]}<button class="btn" data-test="${i}">Bu konunun testine geç</button></div>`,'d')).join('')}</div><div id="t-test">${L.map((l,i)=>kart(i,T.filter(t=>+t[0]===i).map((t,j)=>`<fieldset class="mc" data-ok="${t[5]}" style="border-width:0 0 1px"><p><b>${j+1}.</b> ${t[1]}</p>${[2,3,4].map((k,n)=>`<label><input type="radio" name="s${i}-${j}" value="${n}"> ${'ABC'[n]}) ${t[k]}</label>`).join('')}</fieldset>`).join('')+`<div class="ic"><button class="btn" data-kontrol="${i}">Testi kontrol et</button> <b role="status"></b></div>`,'x')).join('')}<h2>Açık uçlu sınav soruları</h2></div>`);
+$('#t-test').appendChild(m);
+const ac=s=>{$('#t-ders').hidden=s!=='ders';$('#t-test').hidden=s!=='test';$$('.sekme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))};
+document.addEventListener('click',e=>{const d=e.target.dataset;
+if(d.s)ac(d.s);
+if(d.test){ac('test');$('#x'+d.test).scrollIntoView()}
+if(d.kontrol){const p=$('#x'+d.kontrol);let n=0;const f=[...p.querySelectorAll('.mc')];f.forEach(q=>{q.querySelectorAll('label').forEach(l=>l.className='');const s=q.querySelector(':checked');if(!s)return;const ok=s.value===q.dataset.ok;if(ok)n++;s.parentNode.className=ok?'d':'y'});p.querySelector('[role=status]').textContent=`${f.length} soruda ${n} doğru`}});
+['p1','p2'].forEach(id=>$('#'+id).addEventListener('click',()=>ac('test'),true));
+const YER={"fb3": 0, "fb2": 1, "fb4": 2, "fb21": 3, "fb22": 3, "fb23": 4, "fb24": 5, "fb31": 6, "fb32": 7};
+const git=()=>{const i=YER[location.hash.slice(1)];ac('ders');if(i!==undefined)$('#d'+i).scrollIntoView()};
+addEventListener('hashchange',git);git();}
 </script></body></html>
