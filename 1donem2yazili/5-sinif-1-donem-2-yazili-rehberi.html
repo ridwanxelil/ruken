@@ -124,7 +124,7 @@ footer{margin-top:28px;text-align:center;color:var(--mute);font-size:.85rem}
    <div class="big" id="pct">0%</div>
    <span class="bar"><u id="pbar"></u></span>
    <p id="ptxt"></p>
-   <p>Fen Bilimleri 8 soru; diğer derslerin konuları eklenecek</p>
+   <p>Matematik 6–8, Fen Bilimleri 8 soru; diğer derslerin konuları eklenecek</p>
   </div>
  </section>
 
@@ -166,7 +166,7 @@ footer{margin-top:28px;text-align:center;color:var(--mute);font-size:.85rem}
 const ders=(id,name,date,c,i=[],ek={})=>({id,name,date,c,sen:'Yazılı',q:i.reduce((t,m)=>t+(m.q>0?m.q:0),0),
  info:i.length?'':'Konular henüz eklenmedi',g:[{u:'',i:i.length?i:[{id:'x_'+id,x:'Bu dersin çalışmasını tamamladım',q:null}]}],...ek});
 const S=[
- ders('mat','Matematik','2027-01-04','#2f6fe0'),
+ ders('mat','Matematik','2027-01-04','#2f6fe0',[],{sen:'5 senaryo',info:'Okulun seçtiği senaryoya göre 6–8 soru',g:[{u:'',i:[{id:'mat535',k:'MAT.5.3.5.',x:'Çokgenleri düzlemde ardışık olarak kesişen doğruların oluşturduğu kapalı şekiller olarak yorumlayabilme (Senaryo 1–5 soru sayısı: – / – / 1 / – / 1)',q:0},{id:'mat536',k:'MAT.5.3.6.',x:'Çokgenlerin özellikleri ile ilgili edindiği deneyimleri yansıtabilme (Senaryo 1–5 soru sayısı: – / 1 / – / 1 / 1)',q:0},{id:'mat537',k:'MAT.5.3.7.',x:'Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme (Senaryo 1–5 soru sayısı: 2 / 2 / 1 / 1 / 1)',q:0},{id:'mat511',k:'MAT.5.1.1.',x:'Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme (Senaryo 1–5 soru sayısı: 2 / 2 / 2 / 2 / 1)',q:0},{id:'mat512',k:'MAT.5.1.2.',x:'Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme (Senaryo 1–5 soru sayısı: 2 / 2 / 2 / 2 / 2)',q:0},{id:'mat541',k:'MAT.5.4.1.',x:'Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme (Senaryo 1–5 soru sayısı: 1 / 1 / 1 / – / –)',q:0},{id:'mat542',k:'MAT.5.4.2.',x:'Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme (Senaryo 1–5 soru sayısı: 1 / – / – / – / –)',q:0}]}]}),
  ders('fen','Fen Bilimleri','2027-01-07','#1f9d73',[],{sen:'Senaryo 3',q:8,info:'',g:[
   {u:'1. Ünite',i:[
    {id:'fb3',k:'FB.5.1.3.',x:'Ay’ın evrelerini temsil eden bilimsel model oluşturabilme',q:1},
