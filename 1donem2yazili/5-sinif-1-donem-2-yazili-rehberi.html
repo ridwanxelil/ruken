@@ -313,5 +313,13 @@ $('#install').onclick=async()=>{
 };
 build();refresh();setInterval(refresh,30000);
 </script>
-</body>
+<script>
+{const L={"fb3": "5-sinif-fen-calisma-sayfasi.html#fb3", "fb2": "5-sinif-fen-calisma-sayfasi.html#fb2", "fb4": "5-sinif-fen-calisma-sayfasi.html#fb4", "fb21": "5-sinif-fen-calisma-sayfasi.html#fb21", "fb22": "5-sinif-fen-calisma-sayfasi.html#fb22", "fb23": "5-sinif-fen-calisma-sayfasi.html#fb23", "fb24": "5-sinif-fen-calisma-sayfasi.html#fb24", "fb31": "5-sinif-fen-calisma-sayfasi.html#fb31", "fb32": "5-sinif-fen-calisma-sayfasi.html#fb32", "mat511": "5-sinif-matematik-calisma-sayfasi.html#mat511", "mat512": "5-sinif-matematik-calisma-sayfasi.html#mat512", "mat535": "5-sinif-matematik-calisma-sayfasi.html#mat535", "mat536": "5-sinif-matematik-calisma-sayfasi.html#mat536", "mat537": "5-sinif-matematik-calisma-sayfasi.html#mat537", "mat541": "5-sinif-matematik-calisma-sayfasi.html#mat541", "mat542": "5-sinif-matematik-calisma-sayfasi.html#mat542"};
+$$('.row').forEach(r=>{const u=L[r.dataset.id];if(!u)return;const tx=r.querySelector('.tx'),a=document.createElement('a');
+ a.href=u;a.style.color='inherit';while(tx.firstChild)a.appendChild(tx.firstChild);
+ a.insertAdjacentHTML('beforeend',' <b class="noprint">Çalış →</b>');tx.appendChild(a)});
+const oku=()=>{try{const r=JSON.parse(localStorage.getItem(KEY)||'{}');if(r.done)st.done=r.done}catch(e){}refresh()};
+addEventListener('storage',oku);addEventListener('pageshow',oku);
+const p=location.hash&&document.getElementById(location.hash.slice(1));if(p){p.hidden=false;p.scrollIntoView()}}
+</script></body>
 </html>

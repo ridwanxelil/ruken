@@ -125,4 +125,20 @@ function yazdir(a){$$('details').forEach(d=>d.open=a);print()}
 $('#p1').onclick=()=>yazdir(false);$('#p2').onclick=()=>yazdir(true);
 let onay=false;$('#rs').onclick=()=>{if(!onay){onay=true;$('#rs').textContent='Emin misin? Tekrar bas';return}onay=false;$('#rs').textContent='Sıfırla';st={};save();yukle();$$('details').forEach(d=>d.open=false)};
 yukle();
+</script><script>
+{const MAP={"fb3": 0, "fb2": 1, "fb4": 2, "fb21": 3, "fb22": 3, "fb23": 4, "fb24": 5, "fb31": 6, "fb32": 7},R='5-sinif-1-donem-2-yazili-rehberi.html',RK='yazili5-d1-2-rehber-v1',sec=$$('#m>section');
+const tamam=s=>[...s.querySelectorAll('[data-c]')].every(c=>c.checked);
+const durum=sec.map(()=>null);
+function aktar(){let r={};try{r=JSON.parse(localStorage.getItem(RK))||{}}catch(e){}
+ r.done=r.done||{};let degisti=false;
+ sec.forEach((s,i)=>{const t=tamam(s),once=durum[i];durum[i]=t;
+  s.querySelector('.durum').textContent=t?'✓ Konu tamamlandı, rehberde üstü çizildi':'Tüm kutuları işaretleyince rehberde üstü çizilir';
+  if(once===t||(once===null&&!t))return;
+  Object.keys(MAP).filter(k=>MAP[k]===i).forEach(k=>{r.done[k]=t;degisti=true})});
+ if(degisti)try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}}
+sec.forEach((s,i)=>s.insertAdjacentHTML('beforeend',`<p class="noprint" style="padding:0 20px"><span class="durum" role="status"></span><br><a href="${R}#p-fen">← Rehbere dön</a></p>`));
+document.addEventListener('input',aktar);
+document.addEventListener('click',e=>{if(e.target.id==='rs')aktar()});
+const git=()=>{const s=sec[MAP[location.hash.slice(1)]];if(s)s.scrollIntoView()};
+addEventListener('hashchange',git);aktar();git();}
 </script></body></html>
