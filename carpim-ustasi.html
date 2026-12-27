@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Çarpım">
+<title>Çarpım Ustası</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f0f0ff;--card:#fff;--border:#d0d0ee;--text:#1a1a40;--muted:#64649a;--blue:#2f6fe0;--green:#078a55;--red:#c92a47}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d1a;--card:#1e1e40;--border:#35356a;--text:#eef;--muted:#aac;--blue:#7aaaff;--green:#2fe09c;--red:#ff7d92}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:700 16px Nunito,sans-serif}
+main{max-width:480px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 30px}
+h1,.q,.opt{font-family:'Fredoka One',Nunito,sans-serif;font-weight:400}
+h1{font-size:1.7rem;text-align:center;color:var(--blue);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;margin-bottom:12px;text-align:center}
+.bar{height:10px;background:var(--border);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--green);width:0}
+#sure i{background:var(--blue)}#sure.az i{background:var(--red)}
+.q{font-size:3.6rem;margin:12px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font-size:1.9rem;padding:18px;border:2px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);cursor:pointer}
+.opt.ok{border-color:var(--green);color:var(--green)}.opt.no{border-color:var(--red);color:var(--red)}
+#msg{min-height:26px;margin-top:12px}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--blue);color:var(--card);font:900 1.05rem Nunito,sans-serif;cursor:pointer}
+.link{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;font-size:.72rem;margin-top:10px}
+.grid span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--bg)}
+.grid .b{color:var(--muted)}.grid .y{background:#f5a623;color:#111}.grid .t{background:var(--green);color:var(--card)}
+small{color:var(--muted)}[hidden]{display:none!important}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}nav button,.sel button{padding:10px 4px;border:2px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:900 .85rem Nunito,sans-serif;cursor:pointer}nav .on,.sel .on{border-color:var(--blue);color:var(--blue)}
+.sel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.chart{display:flex;gap:4px;align-items:flex-end;height:130px;margin-top:10px}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:.6rem;color:var(--muted)}.chart b{background:var(--green);display:block}.chart s{background:var(--red);display:block}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);text-align:left}
+.row input[type=number]{width:80px;font:inherit}.row input[type=checkbox]{width:22px;height:22px}
+.roz{display:grid;grid-template-columns:1fr 1fr;gap:8px}.roz .card{margin:0}.kilit{opacity:.45}
+#cevap{width:100%;font-size:2rem;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--text)}
+.konfeti{position:fixed;top:-20px;font-size:1.3rem;animation:dus 2.5s linear forwards;pointer-events:none}@keyframes dus{to{transform:translateY(105vh) rotate(500deg)}}
+</style>
+</head>
+<body>
+<main>
+<h1>✖️ Çarpım Ustası</h1>
+<nav><button data-s="sinav" class="on">📝 Sınav</button><button data-s="gelisim">📈 Gelişim</button><button data-s="rozet">🏆 Rozetler</button><button data-s="ayar">⚙️ Ayarlar</button></nav>
+<section id="s-sinav">
+<div class="card"><div id="durum"></div><div class="bar"><i id="ilerleme"></i></div><small id="skor"></small></div>
+<div class="card" id="giris"><p id="giristext">Her soru için 5 saniyen var. Bir işlemi üst üste 3 kez, 3 saniyeden hızlı ve doğru bilirsen listeden çıkar.</p><div class="sel" id="adet"><button data-n="10">10</button><button data-n="20" class="on">20</button><button data-n="50">50</button><button data-n="0">∞</button></div><button class="btn" id="basla">Başla</button></div>
+<div class="card" id="oyun" hidden>
+<div class="bar" id="sure"><i></i></div><small id="kalan"></small>
+<div class="q" id="soru"></div><div class="opts" id="secenek"></div><p id="msg" role="status"></p>
+<button class="link" id="dur">Ara ver</button><button class="link" id="bitir">🏁 Sınavı bitir</button>
+</div>
+<div class="card" id="sonuc" hidden></div>
+<div class="card"><b>Öğrenme tablosu</b><div class="grid" id="tablo"></div><small>Yeşil: öğrenildi · Sarı: çalışılıyor</small></div>
+</section>
+<section id="s-gelisim" hidden></section>
+<section id="s-rozet" hidden></section>
+<section id="s-ayar" hidden><div class="card">
+<label class="row">Öğrenilenleri sorma<input type="checkbox" data-a="ele"></label>
+<label class="row">Cevabı klavyeyle yaz<input type="checkbox" data-a="yaz"></label>
+<label class="row">Ses<input type="checkbox" data-a="ses"></label>
+<label class="row">Günlük hedef (soru)<input type="number" min="5" max="200" data-a="hedef"></label>
+<button class="link" id="sifirla">İlerlemeyi sıfırla</button></div></section>
+</main>
+<script>
+const SURE=5000,HIZLI=3000,HEDEF=3,SAYI=[2,3,4,5,6,7,8,9,10],KEY='carpim-ustasi-v1';
+const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
+const TUM=SAYI.flatMap(a=>SAYI.filter(b=>b>=a).map(b=>a+'x'+b));
+let d={k:{},dogru:0,yanlis:0};
+const VARSAYILAN={ele:true,yaz:false,ses:true,hedef:20};
+try{d=Object.assign(d,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+d.a=Object.assign({},VARSAYILAN,d.a);d.gun=d.gun||{};d.sinav=d.sinav||[];d.roz=d.roz||{};
+let adet=20,oturum=null,ses;
+const gunAd=t=>`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`;
+const gunOnce=i=>{const t=new Date();t.setDate(t.getDate()-i);return t};
+const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const bilgi=f=>d.k[f]||(d.k[f]={seri:0,hata:0,gorulme:0});
+const ogrenildi=f=>d.k[f]&&d.k[f].seri>=HEDEF;
+let soru=null,cevapAcik=false,basT=0,sayac,sonraki,gecmis=[],onay=false;
+
+function sec(){
+  const kalan=d.a.ele?TUM.filter(f=>!ogrenildi(f)):TUM;
+  if(!kalan.length)return null;
+  let aday=kalan.filter(f=>!gecmis.includes(f));
+  if(!aday.length)aday=kalan.filter(f=>f!==gecmis[gecmis.length-1]);
+  if(!aday.length)aday=kalan;
+  // Hata yapılan ve henüz görülmeyen işlemler daha sık gelir
+  const w=aday.map(f=>{const b=bilgi(f);return 1+Math.min(b.hata,4)*2+(b.gorulme?0:1)});
+  let r=Math.random()*w.reduce((x,y)=>x+y,0);
+  return aday.find((f,i)=>(r-=w[i])<0)||aday[0];
+}
+function ciz(){
+  const n=TUM.filter(ogrenildi).length;
+  $('durum').textContent=`${n} / ${TUM.length} işlem öğrenildi`;
+  $('ilerleme').style.width=n/TUM.length*100+'%';
+  $('skor').textContent=`✓ ${d.dogru} doğru · ✗ ${d.yanlis} yanlış`;
+  $('tablo').innerHTML='<span class="b">×</span>'+SAYI.map(a=>`<span class="b">${a}</span>`).join('')+SAYI.map(a=>`<span class="b">${a}</span>`+SAYI.map(b=>{const f=Math.min(a,b)+'x'+Math.max(a,b),k=d.k[f];return `<span class="${ogrenildi(f)?'t':k&&k.gorulme?'y':''}">${a*b}</span>`}).join('')).join('');
+}
+function goster(oyun){$('oyun').hidden=!oyun;$('giris').hidden=oyun;$('tablo').parentNode.hidden=oyun}
+function durdur(mesaj){
+  clearInterval(sayac);clearTimeout(sonraki);cevapAcik=false;goster(false);
+  $('giristext').textContent=mesaj;$('basla').textContent='Devam et';ciz();
+}
+function yeni(){
+  clearInterval(sayac);clearTimeout(sonraki);
+  if(oturum&&adet&&oturum.n>=adet)return bitir();
+  const f=sec();
+  if(!f){bitir();durdur('🏆 Tebrikler! Bütün çarpma işlemlerini öğrendin. Yeniden çalışmak için ilerlemeyi sıfırla.');return}
+  gecmis.push(f);if(gecmis.length>3)gecmis.shift();
+  let[a,b]=f.split('x').map(Number);if(rnd(2))[a,b]=[b,a];
+  const c=a*b,set=new Set([c]);
+  const yakin=[c+a,c-a,c+b,c-b,c+1,c-1,c+2,c+10].filter(x=>x>0&&x!==c);
+  while(set.size<4)set.add(yakin[rnd(yakin.length)]);
+  soru={f,c};
+  $('soru').textContent=`${a} × ${b}`;$('msg').textContent='';
+  $('kalan').textContent=`Seri: ${bilgi(f).seri} / ${HEDEF}`;
+  $('secenek').innerHTML=d.a.yaz?'<input id="cevap" inputmode="numeric" aria-label="Cevap" autocomplete="off" style="grid-column:span 2"><button class="btn" data-ok="1" style="grid-column:span 2">Cevapla</button>':[...set].sort(()=>Math.random()-.5).map(x=>`<button class="opt" data-v="${x}">${x}</button>`).join('');
+  cevapAcik=true;if(d.a.yaz)$('cevap').focus();basT=Date.now();tik();sayac=setInterval(tik,50);
+}
+function tik(){
+  const k=Math.max(0,SURE-(Date.now()-basT));
+  $('sure').firstChild.style.width=k/SURE*100+'%';$('sure').classList.toggle('az',k<=2000);
+  if(!k)cevapla(null);
+}
+function cevapla(v){
+  if(!cevapAcik)return;cevapAcik=false;clearInterval(sayac);
+  const t=Date.now()-basT,b=bilgi(soru.f),dogru=v===soru.c&&t<SURE;
+  b.gorulme++;
+  if(dogru){
+    d.dogru++;
+    if(t<=HIZLI){b.seri++;b.hata=Math.max(0,b.hata-1)}else b.seri=0;
+    $('msg').textContent=b.seri>=HEDEF?'🎉 Öğrendin! Bu işlem artık sorulmayacak.':t<=HIZLI?'✓ Doğru ve hızlı!':'✓ Doğru, biraz daha hızlan.';
+  }else{
+    d.yanlis++;b.seri=0;b.hata++;
+    $('msg').textContent=(v===null?'⏰ Süre doldu. ':'✗ Yanlış. ')+'Doğrusu: '+soru.c;
+  }
+  const g=d.gun[gunAd(new Date())]||(d.gun[gunAd(new Date())]={d:0,y:0});g[dogru?'d':'y']++;
+  oturum.n++;if(dogru){oturum.c++;oturum.seri++;oturum.max=Math.max(oturum.max,oturum.seri);if(t<=HIZLI)oturum.hiz++}else{oturum.seri=0;oturum.hata.push(soru.f.replace('x',' × ')+' = '+soru.c)}
+  if(oturum.seri>=3)$('msg').textContent+=` 🔥 ${oturum.seri}`;
+  cal(dogru);rozetKontrol();
+  $('msg').style.color=dogru?'var(--green)':'var(--red)';
+  document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const x=+o.dataset.v;if(x===soru.c)o.classList.add('ok');else if(x===v)o.classList.add('no')});
+  kaydet();ciz();sonraki=setTimeout(yeni,dogru?800:1800);
+}
+$('secenek').onclick=e=>{if(e.target.dataset.v)cevapla(+e.target.dataset.v);else if(e.target.dataset.ok&&$('cevap').value.trim())cevapla(+$('cevap').value)};
+$('secenek').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim())cevapla(+e.target.value)};
+function cal(ok){if(!d.a.ses)return;try{ses=ses||new AudioContext();const o=ses.createOscillator(),g=ses.createGain();o.connect(g);g.connect(ses.destination);o.frequency.value=ok?700:200;g.gain.value=.08;o.start();o.stop(ses.currentTime+.15)}catch(e){}}
+const konfeti=()=>{for(let i=0;i<30;i++){const s=document.createElement('span');s.className='konfeti';s.textContent=['🎉','⭐','🎊'][i%3];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';document.body.append(s);s.addEventListener('animationend',()=>s.remove())}};
+const toplam=()=>d.dogru+d.yanlis,bilinen=()=>TUM.filter(ogrenildi).length,bugun=()=>{const g=d.gun[gunAd(new Date())];return g?g.d+g.y:0};
+const ROZET=[['🌱','İlk 10','10 soru çöz',()=>toplam()>=10],['💯','Yüzlük','100 soru çöz',()=>toplam()>=100],['⭐','500 Soru','500 soru çöz',()=>toplam()>=500],['🔥','Ateş','5 üst üste doğru',()=>oturum&&oturum.max>=5],['🌟','Yıldız seri','10 üst üste doğru',()=>oturum&&oturum.max>=10],['💫','Süpernova','20 üst üste doğru',()=>oturum&&oturum.max>=20],['⚡','Şimşek','Bir sınavda 10 hızlı doğru',()=>oturum&&oturum.hiz>=10],['🎯','Günlük hedef','Günlük hedefi tamamla',()=>bugun()>=d.a.hedef],['📘','Yarı yol','23 işlem öğren',()=>bilinen()>=23],['👑','Çarpım ustası','45 işlemin hepsini öğren',()=>bilinen()===TUM.length],['💎','Kusursuz','En az 10 soruluk hatasız sınav',()=>d.sinav.some(s=>s.n>=10&&s.c===s.n)]];
+function rozetKontrol(){ROZET.forEach(([i,ad,,k])=>{if(!d.roz[ad]&&k()){d.roz[ad]=new Date().toLocaleDateString('tr-TR');konfeti()}})}
+function bitir(){
+  clearInterval(sayac);clearTimeout(sonraki);cevapAcik=false;const o=oturum;oturum=null;goster(false);
+  $('giristext').textContent='Yeni sınav için soru sayısını seç.';$('basla').textContent='Başla';
+  if(!o||!o.n)return ciz();
+  d.sinav.push({t:Date.now(),n:o.n,c:o.c});d.sinav=d.sinav.slice(-100);
+  const y=Math.round(o.c/o.n*100);oturum=o;rozetKontrol();oturum=null;if(y>=90)konfeti();
+  $('sonuc').hidden=false;$('sonuc').innerHTML=`<h1>%${y}</h1><p>✓ ${o.c} doğru · ✗ ${o.n-o.c} yanlış · en uzun seri ${o.max}</p>`+(o.hata.map(x=>`<div class="row">${x}</div>`).join('')||'<p>🎊 Hiç yanlış yok!</p>');
+  kaydet();ciz();
+}
+const grafik=l=>{const m=Math.max(1,...l.map(x=>x.d+x.y));return '<div class="chart">'+l.map(x=>`<div title="${x.d} doğru, ${x.y} yanlış"><span>${x.d+x.y||''}</span><s style="height:${x.y/m*75}%"></s><b style="height:${x.d/m*75}%"></b><span>${x.ad}</span></div>`).join('')+'</div>'};
+function gelisim(){
+  const gunler=[...Array(14)].map((_,i)=>{const t=gunOnce(13-i),g=d.gun[gunAd(t)]||{d:0,y:0};return{...g,ad:t.getDate()}});
+  const aylar=[...Array(6)].map((_,i)=>{const t=new Date();t.setDate(1);t.setMonth(t.getMonth()-5+i);const on=`${t.getFullYear()}-${t.getMonth()+1}-`,a={d:0,y:0,ad:t.toLocaleDateString('tr-TR',{month:'short'})};for(const k in d.gun)if(k.startsWith(on)){a.d+=d.gun[k].d;a.y+=d.gun[k].y}return a});
+  let seri=0;for(let i=0;i<365;i++){const g=d.gun[gunAd(gunOnce(i))];if(g)seri++;else if(i)break}
+  const zayif=TUM.filter(f=>d.k[f]&&d.k[f].hata).sort((a,b)=>d.k[b].hata-d.k[a].hata).slice(0,8);
+  $('s-gelisim').innerHTML=`<div class="card"><b>✓ ${d.dogru} doğru · ✗ ${d.yanlis} yanlış · %${toplam()?Math.round(d.dogru/toplam()*100):0}</b><p>Bugün ${bugun()} / ${d.a.hedef} soru · ${seri} gün seri 🔥</p></div>
+<div class="card"><b>Son 14 gün</b>${grafik(gunler)}<small>Yeşil: doğru · Kırmızı: yanlış</small></div><div class="card"><b>Son 6 ay</b>${grafik(aylar)}</div>
+<div class="card"><b>Zayıf noktalar</b>${zayif.map(f=>`<div class="row"><span>${f.replace('x',' × ')}</span><span>zorluk ${d.k[f].hata}</span></div>`).join('')||'<p>Henüz yok</p>'}</div>
+<div class="card"><b>Geçmiş sınavlar</b>${d.sinav.slice(-10).reverse().map(s=>`<div class="row"><span>${new Date(s.t).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})}</span><span>✓${s.c} ✗${s.n-s.c}</span></div>`).join('')||'<p>Henüz sınav yok</p>'}</div>`;
+}
+document.querySelector('nav').onclick=e=>{const s=e.target.dataset.s;if(!s)return;if(oturum&&!$('oyun').hidden)durdur('Ara verildi.');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));document.querySelectorAll('section').forEach(x=>x.hidden=x.id!=='s-'+s);
+  if(s==='gelisim')gelisim();
+  if(s==='rozet')$('s-rozet').innerHTML='<div class="roz">'+ROZET.map(([i,ad,acik])=>`<div class="card ${d.roz[ad]?'':'kilit'}"><h1>${i}</h1><b>${ad}</b><br><small>${d.roz[ad]||acik}</small></div>`).join('')+'</div>'};
+$('adet').onclick=e=>{if(e.target.dataset.n===undefined)return;adet=+e.target.dataset.n;document.querySelectorAll('#adet button').forEach(b=>b.classList.toggle('on',b===e.target))};
+document.querySelectorAll('[data-a]').forEach(i=>{const k=i.dataset.a,c=i.type==='checkbox';i[c?'checked':'value']=d.a[k];i.onchange=()=>{d.a[k]=c?i.checked:Math.min(200,Math.max(5,+i.value||20));kaydet()}});
+$('bitir').onclick=bitir;
+$('basla').onclick=()=>{if(!oturum)oturum={n:0,c:0,seri:0,max:0,hiz:0,hata:[]};$('sonuc').hidden=true;goster(true);yeni()};
+$('dur').onclick=()=>durdur('Ara verildi. İlerlemen kaydedildi.');
+$('sifirla').onclick=()=>{
+  if(!onay){onay=true;$('sifirla').textContent='Silmek için tekrar bas';return}
+  onay=false;$('sifirla').textContent='İlerlemeyi sıfırla';d={k:{},dogru:0,yanlis:0,a:d.a,gun:{},sinav:[],roz:{}};gecmis=[];oturum=null;$('sonuc').hidden=true;kaydet();
+  durdur('İlerleme sıfırlandı.');$('basla').textContent='Başla';
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('oyun').hidden)durdur('Ara verildi. İlerlemen kaydedildi.')});
+ciz();
+</script>
+</body>
+</html>
